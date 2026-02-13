@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Trisha ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+p {
+    max-width: 650px;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Gallery */
+
+.gallery {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.photo {
+    width: 240px;
+    background: rgba(255,255,255,0.15);
+    padding: 12px;
+    border-radius: 15px;
+    transition: 0.4s ease;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.photo span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.photo:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 35px rgba(255,255,255,0.5);
+}
+
+/* Buttons */
+
+button {
+    padding: 12px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background: white;
+    color: #ff4081;
+    font-weight: bold;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background: #eee;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SECTION -->
+<section>
+    <h1>Hi Trisha ❤️</h1>
+    <p>
+        I didn’t want to just send a message this Valentine.  
+        I wanted to create something that feels like us.  
+        Something thoughtful. Something intentional.  
+    </p>
+</section>
+
+<!-- MEMORY SECTION -->
+<section>
+    <h1>Our Moments 📸</h1>
+    <p>
+        These are just pictures to the world.  
+        But to me, they’re feelings, laughter, comfort, and peace.
+    </p>
+
+    <div class="gallery">
+        <div class="photo">
+            <img src="images/photo1.jpg" alt="Memory 1">
+            <span>One of my favorite memories ❤️</span>
+        </div>
+
+        <div class="photo">
+            <img src="images/photo2.jpg" alt="Memory 2">
+            <span>Your smile makes everything better 🌸</span>
+        </div>
+
+        <div class="photo">
+            <img src="images/photo3.jpg" alt="Memory 3">
+            <span>Moments I never want to lose ✨</span>
+        </div>
+    </div>
+</section>
+
+<!-- PROPOSAL SECTION -->
+<section id="proposalSection">
+    <h1>So here’s what I want to ask you…</h1>
+    <p>
+        I don’t want temporary.  
+        I don’t want “let’s see.”  
+        I want us — properly, proudly, and intentionally.  
+    </p>
+
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">No 🙈</button>
+</section>
+
+<!-- FINAL SECTION -->
+<section class="hidden" id="finalSection">
+    <h1>You just made me the happiest person ❤️</h1>
+    <p>
+        I promise to respect you, support you,  
+        and choose you — not just today,  
+        but every day.  
+    </p>
+    <h1>Happy Valentine’s Day 💖</h1>
+</section>
+
+<script>
+
+/* Floating Hearts */
+function createHearts() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+setInterval(createHearts, 600);
+
+/* Moving NO Button */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 80 + "%";
+    noBtn.style.top = Math.random() * 80 + "%";
+});
+
+/* YES Button */
+const yesBtn = document.getElementById("yesBtn");
+const proposalSection = document.getElementById("proposalSection");
+const finalSection = document.getElementById("finalSection");
+
+yesBtn.addEventListener("click", () => {
+    proposalSection.classList.add("hidden");
+    finalSection.classList.remove("hidden");
+    window.scrollTo(0, document.body.scrollHeight);
+    createConfetti();
+});
+
+/* Confetti */
+function createConfetti() {
+    for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration =
+            (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+    }
+}
+
+</script>
+
+</body>
+</html>
